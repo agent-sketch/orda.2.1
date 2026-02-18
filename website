@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORDA | Order of Ruthless Dominion and Authority</title>
+<style>
+/* RESET & BASE */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {font-family:'Arial', sans-serif; background:#0d0d0d; color:#fff; line-height:1.6; scroll-behavior: smooth;}
+a {text-decoration:none; color:inherit;}
+
+/* NAVBAR */
+nav {
+    position: fixed; top:0; width:100%; background:rgba(26,26,26,0.95);
+    display:flex; justify-content:center; gap:50px; padding:20px 0; z-index:1000;
+    transition: 0.3s;
+}
+nav a {color:#fff; font-weight:bold; transition:0.3s;}
+nav a:hover {color:#ff3333;}
+
+/* HEADER HERO */
+header {
+    height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    background:linear-gradient(135deg, #8b0000, #1a0000);
+    text-align:center; padding:0 20px; position:relative;
+}
+header h1 {font-size:5rem; letter-spacing:5px; margin-bottom:20px; text-shadow: 2px 2px 10px #000;}
+header p {font-size:1.5rem; color:#ff5555; text-shadow: 1px 1px 5px #000;}
+
+/* SECTION STYLES */
+section {padding:100px 20px; max-width:1000px; margin:auto; opacity:0; transform: translateY(50px); transition: 1s;}
+section.visible {opacity:1; transform: translateY(0);}
+section h2 {font-size:3rem; color:#ff3333; margin-bottom:30px; border-bottom:3px solid #8b0000; display:inline-block; padding-bottom:5px;}
+.box {background:#1a1a1a; padding:50px; border-radius:10px; margin-bottom:40px; box-shadow: 0 0 20px rgba(0,0,0,0.5);}
+.box ul {list-style-type: disc; margin-left:20px;}
+
+/* BUTTON */
+.btn {
+    display:inline-block; margin-top:20px; padding:15px 35px;
+    background:#8b0000; color:#fff; border-radius:5px; font-weight:bold;
+    transition:0.3s; box-shadow: 0 0 10px #8b0000;
+}
+.btn:hover {background:#ff0000; box-shadow: 0 0 20px #ff0000; transform: translateY(-2px);}
+
+/* FOOTER */
+footer {text-align:center; padding:40px; background:#000; color:#777; font-size:14px;}
+
+/* MEDIA QUERIES */
+@media (max-width:768px) {
+    header h1 {font-size:3rem;}
+    header p {font-size:1.2rem;}
+    nav {gap:20px;}
+    section h2 {font-size:2.2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#mission">Mission</a>
+    <a href="#code">Code</a>
+    <a href="#join">Join</a>
+</nav>
+
+<!-- HEADER HERO -->
+<header>
+    <h1>ORDA</h1>
+    <p>Order of Ruthless Dominion and Authority</p>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About ORDA</h2>
+    <div class="box">
+        <p>ORDA is not just a group — it is a presence. Every server we enter, we move with strategy, unity, and dominance. Built on loyalty and authority, every member represents more than themselves. When one of us rises, ORDA rises.</p>
+    </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission">
+    <h2>Our Mission</h2>
+    <div class="box">
+        <p>To dominate with intelligence.<br>To lead with authority.<br>To build an unstoppable brotherhood.</p>
+    </div>
+</section>
+
+<!-- CODE -->
+<section id="code">
+    <h2>The ORDA Code</h2>
+    <div class="box">
+        <ul>
+            <li>Strength in unity</li>
+            <li>Loyalty above all</li>
+            <li>Discipline in action</li>
+            <li>Respect within the Order</li>
+            <li>Dominate the field</li>
+        </ul>
+    </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+    <h2>Join ORDA</h2>
+    <div class="box">
+        <p>Think you have what it takes to rise through the ranks of ORDA? Show loyalty, skill, and dedication — and earn your place in the Order.</p>
+        <a href="#" class="btn">Apply Now</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 ORDA. All Rights Reserved.
+</footer>
+
+<!-- SCROLL ANIMATION -->
+<script>
+const sections = document.querySelectorAll('section');
+const options = {threshold: 0.1};
+const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target);}
+    });
+}, options);
+sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
